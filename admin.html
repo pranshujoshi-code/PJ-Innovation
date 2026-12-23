@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enquiries | PJ Innovations</title>
+<style>
+body{background:#000;color:#f4f6f8;font:16px/1.5 sans-serif;max-width:800px;margin:auto;padding:24px;color-scheme:dark}
+input,button{font:inherit;padding:10px}
+article{border-top:1px solid #222b36;padding:14px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<h1>Enquiries</h1>
+<form id="form"><input type="password" id="pass" placeholder="Admin password" required> <button>Show enquiries</button></form>
+<div id="list"></div>
+<script>
+const list = document.getElementById('list');
+document.getElementById('form').onsubmit = async e => {
+  e.preventDefault();
+  const r = await fetch('/api/enquiries', { headers: { 'x-admin-password': document.getElementById('pass').value } });
+  const data = await r.json();
+  list.textContent = !r.ok ? data.error : data.length ? '' : 'No enquiries yet.';
+  if (r.ok) for (const q of data) {
+    const item = document.createElement('article');
+    item.textContent = `${q.name} | ${q.phone} | ${q.email}\n${q.service} | ${new Date(q.date).toLocaleString('en-IN')}\n${q.message}`;
+    list.append(item);
+  }
+};
+</script>
+</body>
+</html>

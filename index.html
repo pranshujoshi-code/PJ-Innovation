@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PJ Innovations | Reels, websites and digital marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--text:#f4f6f8;--muted:#a9b3bf;--blue:#1a9bf0;--orange:#ff6a13;--line:#222b36}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{background:var(--bg);color:var(--text);font:16px/1.6 Manrope,sans-serif}
+h1,h2,h3{font-family:'Exo 2',sans-serif;font-style:italic;line-height:1.15}
+h1{font-size:clamp(2.2rem,6vw,4rem)}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);margin-bottom:24px}
+header,section,footer{max-width:1080px;margin:auto;padding:56px 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:14px;gap:12px}
+header img{width:90px}
+a{color:var(--text);text-decoration:none}
+nav{display:flex;gap:20px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.hero img{width:100%}
+p{color:var(--muted);max-width:60ch}
+.hero p{margin:18px 0 26px}
+.btn{display:inline-block;background:var(--orange);color:#000;font:700 1rem Manrope,sans-serif;border:0;border-radius:4px 18px;padding:13px 26px;cursor:pointer}
+.service{display:grid;grid-template-columns:1fr 1.6fr auto;gap:20px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+.service h3{font-size:1.3rem}
+.service a{color:var(--blue);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-left:20px}
+.steps li::marker{color:var(--orange);font-weight:700}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+label{display:grid;gap:6px;font-weight:700}
+.wide{grid-column:1/-1}
+input,select,textarea{width:100%;background:#0d1218;color:var(--text);border:1px solid var(--line);border-radius:4px;padding:12px;font:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+footer{border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:700px){.hero,.service,.steps,form{grid-template-columns:1fr}.hero img{order:-1}}
+</style>
+</head>
+<body>
+<header>
+  <a href="#"><img src="/logo.jpg" alt="PJ Innovations"></a>
+  <nav><a href="#services">Services</a><a href="#enquiry">Enquire</a></nav>
+</header>
+<main>
+<section class="hero">
+  <div>
+    <h1>Get your business seen online</h1>
+    <p>PJ Innovations edits your reels, builds your website and promotes your brand on social media.</p>
+    <a class="btn" href="#enquiry">Send an enquiry</a>
+  </div>
+  <img src="/logo.jpg" alt="">
+</section>
+<section id="services">
+  <h2>What we do</h2>
+  <div id="list"></div>
+</section>
+<section>
+  <h2>How we work</h2>
+  <ol class="steps">
+    <li><h3>Tell us your goal</h3><p>Send an enquiry about your business and what you need.</p></li>
+    <li><h3>Agree the plan</h3><p>We discuss the scope, timeline and price with you.</p></li>
+    <li><h3>We create and launch</h3><p>You review the work before it goes live.</p></li>
+  </ol>
+</section>
+<section id="enquiry">
+  <h2>Send an enquiry</h2>
+  <p>Share a few details and we will contact you.</p>
+  <form id="form">
+    <label>Name<input name="name" required maxlength="80" autocomplete="name"></label>
+    <label>Phone<input name="phone" type="tel" required pattern="\+?[0-9 \-]{8,20}" autocomplete="tel"></label>
+    <label>Email (optional)<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+    <label>Service<select name="service" id="select"></select></label>
+    <label class="wide">Message<textarea name="message" rows="4" maxlength="1000"></textarea></label>
+    <div class="wide"><button class="btn">Send enquiry</button> <span id="status" role="status"></span></div>
+  </form>
+</section>
+</main>
+<footer id="foot">© PJ Innovations</footer>
+<script>
+// Add your details here (WhatsApp with country code, digits only). Blank ones stay hidden.
+const CONTACT = { whatsapp: '', email: '', instagram: '' };
+const services = [
+  ['Reels editing', 'Cuts, captions, transitions and music for short videos.'],
+  ['Website making', 'Business websites and landing pages that work on phones.'],
+  ['Social media promotion', 'Content planning, posting and page growth.'],
+  ['Paid advertising', 'Ad campaigns on Meta, Google and YouTube.'],
+  ['SEO', 'Help customers find you on Google search and Maps.'],
+  ['Graphics and branding', 'Logos, posters and a consistent brand look.'],
+  ['Email and WhatsApp marketing', 'Offers and updates sent to your customers.']
+];
+const $ = id => document.getElementById(id);
+for (const [name, text] of services) {
+  $('list').insertAdjacentHTML('beforeend', `<div class="service"><h3>${name}</h3><p>${text}</p><a href="#enquiry" data-s="${name}">Enquire</a></div>`);
+  $('select').add(new Option(name));
+}
+$('select').add(new Option('Something else'));
+$('list').onclick = e => { if (e.target.dataset.s) $('select').value = e.target.dataset.s; };
+const links = { whatsapp: v => 'https://wa.me/' + v, email: v => 'mailto:' + v, instagram: v => 'https://instagram.com/' + v };
+for (const [k, v] of Object.entries(CONTACT)) if (v)
+  $('foot').insertAdjacentHTML('beforeend', ` &nbsp; <a href="${links[k](v)}">${k[0].toUpperCase() + k.slice(1)}</a>`);
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const form = e.target, button = form.querySelector('button');
+  button.disabled = true;
+  $('status').textContent = 'Sending…';
+  try {
+    const r = await fetch('/api/enquiries', { method: 'POST', body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error);
+    form.reset();
+    $('status').textContent = 'Enquiry sent. We will contact you soon.';
+  } catch (err) {
+    $('status').textContent = err.message || 'Could not send. Check your connection and try again.';
+  }
+  button.disabled = false;
+};
+</script>
+</body>
+</html>
